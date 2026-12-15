@@ -203,7 +203,8 @@
   .ab-top{background:#f4f6fa;padding:clamp(36px,6vh,56px) 0 clamp(30px,5vh,44px)}
   .eyebrow{margin:0 0 16px;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--blue)}
   .ab-id{display:flex;align-items:center;gap:28px}
-  .photo{flex:none;display:grid;place-items:center;width:118px;height:140px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink-3);font-size:12px}
+  .photo{flex:none;display:grid;place-items:center;width:118px;height:140px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink-3);font-size:12px;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
   .ab-id h1{margin:0 0 8px;font-size:clamp(32px,4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.2}
   .ab-id h1 span{margin-left:6px;font-size:.45em;font-weight:700;letter-spacing:-.01em;color:var(--blue)}
   .ab-id p{margin:0;color:var(--ink-2)}
@@ -254,9 +255,27 @@
     .sk dt{padding-bottom:0;border-bottom:0}
     .kr li{grid-template-columns:96px minmax(0,1fr)}
   }
-  #booksite .blk,#project .blk,#figma .blk{max-width:none;padding-left:clamp(16px,5vw,72px);padding-right:clamp(16px,5vw,72px)}
-  #booksite .pj-grid,#project .pj-grid,#figma .pj-grid{grid-template-columns:minmax(380px,1fr) minmax(0,1.35fr);gap:clamp(24px,3.5vw,56px)}
-  @media (max-width:900px){#booksite .pj-grid,#project .pj-grid,#figma .pj-grid{grid-template-columns:minmax(0,1fr)}}
+  #booksite .blk,#project .blk,#figma .blk,#ossak .blk{max-width:none;padding-left:clamp(16px,5vw,72px);padding-right:clamp(16px,5vw,72px)}
+  #booksite .pj-grid,#project .pj-grid,#figma .pj-grid,#ossak .pj-grid{grid-template-columns:minmax(380px,1fr) minmax(0,1.35fr);gap:clamp(24px,3.5vw,56px)}
+  @media (max-width:900px){#booksite .pj-grid,#project .pj-grid,#figma .pj-grid,#ossak .pj-grid{grid-template-columns:minmax(0,1fr)}}
+  /* 오싹: 휴대폰 화면 3장을 나란히 */
+  .frame__view--app{aspect-ratio:1/1;max-height:80vh;width:100%;background:linear-gradient(135deg,#eef3ec,#f6f4ea)}
+  .phones{display:flex;justify-content:center;align-items:center;gap:4%;height:100%;padding:4%}
+  .frame__view--app .np{display:flex;flex-direction:column;justify-content:center}
+  /* n8n 흐름 패널: 글씨 진하게 · 크게 */
+  #ossak .np-h{font-size:13px;font-weight:900;color:var(--blue-deep)}
+  #ossak .arch div{border-color:#cbd5e1}
+  #ossak .arch small{font-size:12px;font-weight:900;color:var(--blue-deep)}
+  #ossak .arch b{font-size:15.5px;font-weight:800;color:var(--ink)}
+  #ossak .arch ul{font-size:13.5px;font-weight:600;line-height:1.6;color:var(--ink)}
+  #ossak .arch div:not(:last-child)::after{font-size:16px}
+  #ossak .arch-f{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .phones>button{all:unset;height:100%;cursor:zoom-in;transition:transform .2s}
+  .phones>button:hover{transform:translateY(-4px)}
+  .phones>button:focus-visible{outline:3px solid #9cc0ff;outline-offset:3px}
+  .lb img[src*="assets/ossak/"]{max-height:94vh}
+  .phones img{height:100%;width:auto;filter:drop-shadow(0 10px 18px rgba(17,24,39,.18))}
+  @media (max-width:600px){.phones{height:auto;padding:16px 8px;gap:2%}.phones>button{height:auto;width:47%}.phones img{width:100%;height:auto}}
   .scrollbox{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .scrollbox img{display:block;width:100%;height:auto}
   .pv--scroll{overflow:hidden}
@@ -288,7 +307,252 @@
   .hscrollbox{height:100%;overflow-x:auto;overflow-y:hidden;background:#f5f5f5;scrollbar-width:thin}
   .hscrollbox img{display:block;height:100%;width:auto;max-width:none}
   .pv--hscroll{overflow:hidden}.pv--hscroll.is-scrolled .scrollhint{opacity:0}
-</style>
+
+  /* ---------- PHASE 02 · 서비스 확장 기획 (젠지표류기 B2B·B2G) ---------- */
+  .story-s{padding-top:0}
+  .story-link{display:flex;align-items:center;gap:14px;margin:0 0 clamp(14px,2.5vh,22px);font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--blue-deep)}
+  .story-link::before,.story-link::after{content:'';flex:1;border-top:1.5px dashed var(--blue-line)}
+  .story-link span{padding:5px 14px;border:1.5px solid var(--blue-mid);border-radius:999px;background:#fff}
+  .pv>button.top img{object-position:top}
+  .roles4{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:r4}
+  .roles4 li{display:flex;align-items:baseline;gap:8px;font-size:13.5px;line-height:1.5;color:var(--ink-3);counter-increment:r4}
+  .roles4 li::before{content:counter(r4);flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--blue-soft);color:var(--blue-deep);font-size:11.5px;font-weight:800;transform:translateY(3px)}
+  .roles4 b{flex:none;color:var(--ink)}
+
+  /* 영역 공통: 왼쪽 제목 + 오른쪽 내용 */
+  .cs{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(14px,2.2vh,20px);padding-top:14px;border-top:1px solid var(--line)}
+  .cs-h small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--blue)}
+  .cs-h h4{margin:6px 0 0;font-size:18px;line-height:1.4;letter-spacing:-.02em}
+  .cs-h p{margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--ink-3)}
+  .cs-h p em{display:inline-block;padding:1px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-style:normal;font-size:10.5px;font-weight:800}
+  @media (max-width:900px){.cs{grid-template-columns:minmax(0,1fr)}}
+
+  /* 2. 문제 → 해결 → 이유 */
+  .ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media (max-width:1000px){.ps{grid-template-columns:minmax(0,1fr)}}
+  .ps>div{display:grid;grid-template-rows:1fr auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .ps dl{margin:0}
+  .ps .q{padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .ps .q b{display:block;font-size:14.5px;line-height:1.4}
+  .ps .q span{display:block;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+  .ps .a{padding:12px 16px 14px;font-size:15px;font-weight:800;color:var(--blue-deep)}
+  .ps .a::before{content:'→ ';color:var(--blue)}
+  .ps .w{padding:4px 16px 14px;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+
+  /* 3. 핵심 서비스 설계 (탭) */
+  .cs .pj-media{max-width:none}
+  .cs .frame__view{aspect-ratio:auto;min-height:0;background:#fff}
+  .cs .pv{position:relative;inset:auto;overflow:visible}
+  .cs .np{padding:14px 16px}
+  .ia{display:grid;grid-template-columns:minmax(0,.55fr) 24px minmax(0,2fr);gap:10px;align-items:center}
+  .ia>i{font-style:normal;font-size:18px;font-weight:800;color:var(--blue);text-align:center}
+  .ia h5{margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--ink-3)}
+  .tr-node{padding:4px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px;font-weight:700;color:var(--ink);line-height:1.35}
+  .tr-node small{display:block;font-size:11px;font-weight:500;color:var(--ink-3)}
+  .tr-node.root{text-align:center;background:var(--ink);border-color:var(--ink);color:#fff}
+  .tr-node.root small{color:#cbd5e1}
+  .tr-node.new{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep)}
+  .asis{display:grid;gap:6px}
+  .asis .kids{display:grid;gap:5px;padding-left:12px;border-left:2px solid var(--line)}
+  .tobe .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;position:relative}
+  .tobe .lv::before{content:'';position:absolute;left:16.6%;right:16.6%;top:-8px;border-top:2px solid var(--blue-line)}
+  .tobe .lv>div{position:relative;display:grid;gap:4px;align-content:start}
+  .tobe .lv>div::before{content:'';position:absolute;left:50%;top:-8px;height:8px;border-left:2px solid var(--blue-line)}
+  .tobe .root{position:relative;max-width:260px;margin:0 auto}
+  .tobe .root::after{content:'';position:absolute;left:50%;bottom:-9px;height:7px;border-left:2px solid var(--blue-line)}
+  .sub2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .leaf{padding:4px 8px;border-radius:7px;background:var(--panel);font-size:11px;line-height:1.4;color:var(--ink-2)}
+  .leaf b{margin-right:4px;font-size:11px;color:var(--ink)}
+  .leaf.new{background:#f3f7ff}
+  @media (max-width:800px){.ia{grid-template-columns:minmax(0,1fr)}.ia>i{transform:rotate(90deg)}.tobe .lv{grid-template-columns:minmax(0,1fr)}.tobe .lv::before,.tobe .lv>div::before{display:none}}
+  .chain{margin:0 0 9px;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .chain:last-child{margin-bottom:0}
+  .chain>b{min-width:92px;font-size:12px;color:var(--ink)}
+  .chain>b small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-3)}
+  .chain li{padding:5px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:600;color:var(--ink-2);background:#fff}
+  .chain li.k{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep);font-weight:800}
+  .chain i{font-style:normal;color:var(--ink-3);font-weight:800;font-size:12px}
+  .mx{width:100%;border-collapse:collapse;font-size:12.5px}
+  .mx th,.mx td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center}
+  .mx th:first-child,.mx td:first-child{text-align:left}
+  .mx thead th{font-size:11.5px;color:var(--ink-3);background:var(--panel)}
+  .mx td{color:var(--blue);font-weight:800}
+  .mx td:first-child{color:var(--ink-2);font-weight:600}
+  .mx td.no{color:#cbd5e1}
+  .mx td.ro{color:var(--ink-3);font-weight:700;font-size:11.5px}
+  .mx tr.lock td{background:#fff8f5;color:#c2410c}
+  .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  @media (max-width:700px){.kp{grid-template-columns:minmax(0,1fr)}}
+  .kp div{padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+  .kp div.on{border-color:var(--blue-line);background:var(--blue-soft)}
+  .kp h5{margin:0 0 4px;font-size:14px;color:var(--ink)}
+  .kp h5 small{margin-left:6px;font-size:11px;font-weight:600;color:var(--ink-3)}
+  .kp ul{margin:0;padding:0 0 0 14px;font-size:12px;line-height:1.6;color:var(--ink-2)}
+  .kp-f{margin:8px 0 0;font-size:11.5px;color:var(--ink-3)}
+
+  /* 4. 검증 · 회고 */
+  .val{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:12px}
+  @media (max-width:1000px){.val{grid-template-columns:minmax(0,1fr)}}
+  .val>div{padding:12px 16px;border:1px solid var(--line);border-radius:12px}
+  .val b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--blue)}
+  .val span{display:block;margin-top:2px;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .val p{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+  .val dl{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 8px;margin:6px 0 0;font-size:12.5px;line-height:1.5}
+  .val dt{font-weight:800;color:var(--ink-3)}
+  .val dd{margin:0;color:var(--ink-2)}
+  .rt{display:grid;gap:8px;align-content:start}
+  .val>div.rt{padding:12px 14px;border:1px solid var(--line)}
+  .val>div.rt p{padding:0;background:none;border-radius:0}
+  .story-s{padding-bottom:clamp(32px,5vh,48px)}
+  .cs .pills{margin-top:10px}.cs .pcap{margin-top:4px;min-height:0}
+  #project .story-s .pj-grid{grid-template-columns:minmax(380px,1fr) minmax(0,1.1fr)}
+  @media (max-width:900px){#project .story-s .pj-grid{grid-template-columns:minmax(0,1fr)}}
+  .rt p{margin:0;padding:10px 14px;border-radius:12px;background:var(--panel);font-size:12.5px;line-height:1.55;color:var(--ink)}
+  .rt p.lim{background:#fff8f5}
+  .rt p small{display:block;margin-bottom:2px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--blue)}
+  .rt p.lim small{color:#c2410c}
+  .more{margin-top:12px;font-size:13px}
+  .more summary{cursor:pointer;font-weight:700;color:var(--ink-3)}
+  .more summary:hover{color:var(--blue-deep)}
+  .more p{margin:10px 0 0;font-size:12.5px;color:var(--ink-2)}
+  .more p a{margin-right:10px;font-weight:700;color:var(--blue-deep)}
+
+  /* ---------- PHASE 02 시각화: 인포그래픽 · 도식 · 차트 ---------- */
+  .ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* 문제 → 해결 인포그래픽 */
+  .ig{display:grid;grid-template-columns:64px repeat(3,minmax(0,1fr));gap:0 14px;align-items:stretch}
+  .ig-tag{display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.1em;border-radius:10px}
+  .ig-tag.as{background:#fff1ec;color:#c2410c}
+  .ig-tag.to{background:var(--blue);color:#fff}
+  .ig-it{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px}
+  .ig-it.as{background:#fff8f5;border:1px dashed #f2b8a6}
+  .ig-it.to{background:var(--blue-soft);border:1.5px solid var(--blue-line)}
+  .ig-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px}
+  .ig-it.as .ig-ic{background:#ffe4d9;color:#c2410c}
+  .ig-it.to .ig-ic{background:var(--blue);color:#fff}
+  .ig-it b{display:block;font-size:15px;line-height:1.3;letter-spacing:-.01em}
+  .ig-it.as b{color:#9a3412}
+  .ig-it.to b{color:var(--blue-deep)}
+  .ig-it small{display:block;margin-top:2px;font-size:12px;color:var(--ink-3)}
+  .ig-ar{display:grid;place-items:center;height:30px;color:var(--blue)}
+  .ig-ar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .ig-ar.lbl{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--ink-3)}
+  @media (max-width:900px){.ig{grid-template-columns:minmax(0,1fr);gap:6px}.ig-ar,.ig-ar.lbl{display:none}.ig-tag{padding:4px 0}}
+  /* IA 트리 + 실제 화면 */
+  .ia2{display:grid;grid-template-columns:minmax(0,.5fr) 22px minmax(0,2fr);gap:10px;align-items:start}
+  .ia2>i{align-self:center;font-style:normal;font-size:18px;font-weight:800;color:var(--blue);text-align:center}
+  .ia2 h5{margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--ink-3)}
+  .br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;position:relative}
+  .br::before{content:'';position:absolute;left:16.6%;right:16.6%;top:-8px;border-top:2px solid var(--blue-line)}
+  .br>div{position:relative;display:grid;gap:5px;align-content:start}
+  .br>div::before{content:'';position:absolute;left:50%;top:-8px;height:8px;border-left:2px solid var(--blue-line)}
+  .zoom{all:unset;display:block;cursor:zoom-in;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+  .zoom img{display:block;width:100%;height:78px;object-fit:cover;object-position:top}
+  .zoom:hover{border-color:var(--blue)}
+  .zoom:focus-visible{outline:3px solid #9cc0ff;outline-offset:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:4px}
+  .chips span{padding:2px 7px;border-radius:999px;background:var(--panel);font-size:10.5px;font-weight:700;color:var(--ink-2)}
+  .chips span.on{background:var(--blue-soft);color:var(--blue-deep)}
+  @media (max-width:800px){.ia2{grid-template-columns:minmax(0,1fr)}.ia2>i{transform:rotate(90deg)}.br{grid-template-columns:minmax(0,1fr)}.br::before,.br>div::before{display:none}}
+  /* User Flow 스윔레인 */
+  .lane{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .lane:last-child{border-bottom:0}
+  .lane>b{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink)}
+  .lane>b svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .lane>b small{display:block;font-size:10.5px;font-weight:600;color:var(--ink-3)}
+  .stp{position:relative;display:flex;margin:0;padding:0;list-style:none}
+  .stp::before{content:'';position:absolute;left:12px;right:12px;top:11px;border-top:2px solid var(--blue-line)}
+  .stp li{position:relative;flex:1;display:grid;justify-items:center;gap:4px;text-align:center;font-size:11.5px;line-height:1.3;color:var(--ink-2)}
+  .stp li::before{content:'';width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--blue-line);box-sizing:border-box}
+  .stp li.k{font-weight:800;color:var(--blue-deep)}
+  .stp li.k::before{background:var(--blue);border-color:var(--blue)}
+  .stp li.end::before{background:var(--ink);border-color:var(--ink)}
+  @media (max-width:700px){.lane{grid-template-columns:minmax(0,1fr)}.stp{flex-wrap:wrap;row-gap:8px}.stp::before{display:none}.stp li{flex:0 0 33%}}
+  /* 권한 매트릭스 머리 아이콘 */
+  .mx th svg{display:block;width:18px;height:18px;margin:0 auto 2px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  /* KPI 타일 */
+  .kt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  @media (max-width:700px){.kt{grid-template-columns:minmax(0,1fr)}}
+  .kt>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+  .kt>div.on{border-color:var(--blue-line);background:var(--blue-soft)}
+  .ring{position:relative;width:64px;height:64px}
+  .ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:7}
+  .ring .bg{stroke:#e5e7eb}
+  .ring .fg{stroke:var(--blue);stroke-linecap:round}
+  .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--ink)}
+  .kt h5{margin:0 0 4px;font-size:14px}
+  .kt h5 small{margin-left:4px;font-size:10.5px;font-weight:600;color:var(--ink-3)}
+  .kt-note{margin:8px 0 0;font-size:11px;color:var(--ink-3);text-align:right}
+  /* 검증 차트 */
+  .vz{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:12px}
+  @media (max-width:800px){.vz{grid-template-columns:minmax(0,1fr)}}
+  .vz>div{display:flex;align-items:center;gap:18px;padding:14px 18px;border:1px solid var(--line);border-radius:12px}
+  .donut{position:relative;flex:none;width:104px;height:104px}
+  .donut svg{width:104px;height:104px;transform:rotate(-90deg)}
+  .donut circle{fill:none;stroke-width:12}
+  .donut .bg{stroke:#e5e7eb}
+  .donut .fg{stroke:var(--blue)}
+  .donut b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:18px;font-weight:800;line-height:1.1;color:var(--ink)}
+  .donut b small{font-size:11px;font-weight:700;color:var(--blue)}
+  .vz h5{margin:0;font-size:14.5px}
+  .vz p{margin:4px 0 0;font-size:12px;color:var(--ink-3)}
+  .bars2{flex:1;display:grid;gap:8px}
+  .bars2 .bh{display:flex;justify-content:space-between;align-items:baseline}
+  .b2{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink-2)}
+  .b2 .tr{height:16px;border-radius:999px;background:var(--panel);overflow:hidden}
+  .b2 .tr i{display:block;height:100%;border-radius:999px}
+  .b2.pre .tr i{width:100%;background:#cbd5e1}
+  .b2.post .tr i{width:14%;background:var(--blue)}
+  .b2 em{font-style:normal;text-align:right;font-weight:800}
+  .b2.post em{color:var(--blue)}
+  .rl{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--panel);font-size:13px;color:var(--ink)}
+  .rl span b{margin-right:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
+  .rl span.rl-lim b{color:#c2410c}
+  /* 분량 조정 */
+  .cs .frame__bar{display:none}
+  .cs .pcap{display:none}
+  .zoom img{height:62px}
+  .ig-it{padding:9px 12px}
+  .ig-ic{width:42px;height:42px;border-radius:12px}
+  .ig-ar{height:24px}
+  .donut,.donut svg{width:84px;height:84px}
+  .donut b{font-size:16px}
+  .vz>div{padding:10px 16px}
+  .rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin-top:10px;padding:9px 14px;font-size:12.5px}
+  @media (max-width:1000px){.rl{grid-template-columns:minmax(0,1fr)}}
+  .more{margin-top:8px}  /* 개요 화면 틀 안의 서비스 구조(IA) */
+  .pv--ia{background:#fff}
+  .pv--ia .np{display:flex;align-items:center;min-height:100%;padding:14px 16px}
+  .pv--ia .ia2{width:100%;grid-template-columns:minmax(0,.55fr) 18px minmax(0,2fr);gap:8px}
+  .pv--ia .tr-node{font-size:11.5px}
+  .pv--ia .zoom img{height:clamp(56px,6vw,84px)}
+  .pv--ia .chips span{font-size:10px}  /* 개요 화면 틀 안의 User Flow · 권한 · KPI */
+  .pv--d{background:#fff}
+  .pv--d .np{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:12px 16px}
+  .pv--d .lane{grid-template-columns:78px minmax(0,1fr)}
+  .pv--d .stp li{font-size:11px}
+  .pv--d .mx{font-size:12px}
+  .pv--d .mx th,.pv--d .mx td{padding:6px 8px}
+  .pv--d .kt{grid-template-columns:minmax(0,1fr);gap:8px}
+  .pv--d .kt>div{padding:8px 12px}  #story .pj-grid .pills{gap:6px}
+  #story .pj-grid .pills button{padding:7px 13px}
+  .pv--d .kt>div{grid-template-columns:52px minmax(0,1fr);padding:6px 12px}
+  .pv--d .ring,.pv--d .ring svg{width:52px;height:52px}
+  .pv--d .ring b{font-size:12.5px}
+  .pv--d .kt-note{margin-top:4px}  /* 개요 왼쪽: 발견한 문제 → 한 일 */
+  .pj-h .pf-tag{margin-left:6px;padding:1px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-style:normal;font-size:10.5px;font-weight:800;vertical-align:1px}
+  .pf{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+  .pf li{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1.1fr);align-items:center;gap:6px}
+  .pf li>i{font-style:normal;font-weight:800;color:var(--blue);text-align:center}
+  .pf span{display:flex;align-items:center;gap:7px;min-width:0;padding:6px 10px;border-radius:9px;font-size:12.5px;font-weight:700;line-height:1.3}
+  .pf svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pf-p{background:#fff8f5;border:1px dashed #f2b8a6;color:#9a3412}
+  .pf-s{background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-deep)}
+  @media (max-width:600px){.pf li{grid-template-columns:minmax(0,1fr)}.pf li>i{transform:rotate(90deg)}}  /* 개요 왼쪽: 왜 B2G? */
+  .why{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--panel);font-size:13px;line-height:1.6;color:var(--ink-2)}
+  .why b{flex:none;padding:2px 9px;border-radius:999px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:800;line-height:1.6}
+  .why strong{color:var(--ink)}</style>
 </head>
 <body>
 <div class="topbar"><button type="button" id="navToggle" aria-controls="side" aria-expanded="false" aria-label="목록 열기">☰</button><b>현정현 · 포트폴리오</b></div>
@@ -299,9 +563,10 @@
   <a class="side__name" href="#about">현정현 <em>포트폴리오</em></a>
   <ul id="toc">
     <li><a class="top" href="#about">About Me</a></li>
-    <li><a href="#project"><span>01</span>핵심 기능</a></li>
-    <li><a href="#booksite"><span>02</span>퍼블리싱</a></li>
-    <li><a href="#figma"><span>03</span>Figma 디자인</a></li>
+    <li><a href="#project"><span>01</span>서비스 기획</a></li>
+    <li><a href="#ossak"><span>02</span>AI 웹앱</a></li>
+    <li><a href="#booksite"><span>03</span>퍼블리싱</a></li>
+    <li><a href="#figma"><span>04</span>Figma 디자인</a></li>
   </ul>
 </nav>
 
@@ -312,7 +577,7 @@
     <div class="ab-top"><div class="in">
       <p class="eyebrow">ABOUT ME</p>
       <div class="ab-id">
-        <div class="photo" aria-label="프로필 사진 자리">사진</div>
+        <div class="photo"><img src="assets/profile.jpg" alt="프로필 사진"></div>
         <div>
           <h1>현정현 <span>서비스 기획 · AI 활용</span></h1>
           <p>6년 가까운 매장 운영 현장에서 고객의 불편을 구조로 풀면 숫자가 달라지는 걸 경험했어요.<br>같은 방식으로 문제를 정의하고, AI와 데이터로 해결책을 구체화하는 서비스 기획을 하고 있어요.</p>
@@ -355,9 +620,9 @@
     </div>
   </section>
 
-  <!-- ===================== 01 핵심 기능 ===================== -->
+  <!-- ===================== 01 서비스 기획 ===================== -->
   <section id="project">
-    <div class="cat-h"><div class="in"><h2><b>01</b>핵심 기능</h2><p>젠지표류기의 핵심 기능을 직접 써 보며 확인해요</p><div class="cat-tags"><span>팀 프로젝트 · 조장</span><span>생성형 AI 서비스</span></div></div></div>
+    <div class="cat-h"><div class="in"><h2><b>01</b>서비스 기획</h2><p>젠지표류기 — 팀 B2C MVP에서 개인 B2G 확장까지, 사용자 피드백으로 이어진 서비스 기획</p><div class="cat-tags"><span>팀 프로젝트 · 조장</span><span>개인 확장 · B2G</span><span>생성형 AI 서비스</span></div></div></div>
     <div class="in blk">
     <div class="pj-grid">
       <div class="pj-txt">
@@ -394,11 +659,184 @@
       </div>
     </div>
     </div>
+
+    <!-- PHASE 02 · 서비스 확장 기획: 젠지표류기 B2B·B2G (1 개요 · 2 문제·해결 · 3 설계 · 4 검증·회고). 근거: portfolio/README.md · 자료/ -->
+    <div class="in blk story-s" id="story">
+    <p class="story-link"><span>PHASE 02 · 서비스 확장 기획</span></p>
+
+    <!-- 1. 프로젝트 개요 -->
+    <div class="pj-grid">
+      <div class="pj-txt">
+        <p class="pj-kick">2026.11.25 – 12.11 · 개인 프로젝트 · 서비스 기획</p>
+        <h3 class="pj-t">젠지표류기 B2G 확장</h3>
+        <p class="pj-desc"><b>B2C 학습 경험은 그대로</b> 두고, <b>기관용 교육 관리</b>를 더해 <b>학습 현황과 성과</b>를 관리할 수 있게 확장했어요.</p>
+        <p class="why"><b>WHY</b><span>학습 콘텐츠를 <strong>한국산업인력공단 직업기초능력 가이드북</strong> 기반으로 만들었기 때문에, 공공 교육 자료와 맞닿은 <strong>기관 교육</strong>으로 연결했어요.</span></p>
+        <p class="pj-h">발견한 문제 → 해결 방안 <i class="pf-tag">기관 도입 가정</i></p>
+        <ul class="pf">
+          <li><span class="pf-p"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 7.5a2.3 2.3 0 1 1 3 2.2c-.6.2-1 .7-1 1.3"/><path d="M19 14h.01"/></svg>익명 기록 · 이수 확인 불가</span><i>→</i><span class="pf-s"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.5 2-2.3 3.5-2.3s2.9.8 3.5 2.3"/><path d="M15 10h3M15 13h3"/></svg>식별번호 + PIN 참여 설계</span></li>
+          <li><span class="pf-p"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>AI 평가 오류 · 미이수 위험</span><i>→</i><span class="pf-s"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8"/><path d="m8 15 1.5 1.5L12 14"/><path d="M14.5 9.5H17M14.5 15.5H17"/></svg>활동 완료 기준 이수 정책</span></li>
+          <li><span class="pf-p"><svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><ellipse cx="18.5" cy="14" rx="3.5" ry="1.4"/><path d="M15 14v4.5c0 .8 1.6 1.4 3.5 1.4s3.5-.6 3.5-1.4V14"/></svg>상담 원문 무기한 저장</span><i>→</i><span class="pf-s"><svg viewBox="0 0 24 24"><path d="M4 4h12a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M16 15v-1.5a2 2 0 0 1 4 0V15"/></svg>기관 공간 상담 미저장 정책</span></li>
+        </ul>
+        <div class="pj-btns"><a class="btn btn--primary" href="https://github.com/haru40/genz-b2g" target="_blank" rel="noopener">GitHub 보기 →</a></div>
+      </div>
+      <div class="pj-media">
+        <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>젠지표류기 B2G 확장 프로토타입</span></div>
+          <div class="frame__view">
+            <div class="pv pv--ia" data-cap="기존 화면은 그대로, 첫 화면에 교육생 · 관리자 진입로를 더했어요.">
+              <div class="np"><div class="ia2">
+                <div class="asis"><h5>AS-IS · B2C</h5>
+                  <div class="tr-node root">젠지표류기<small>익명 · 개인 학습</small></div>
+                  <div class="kids"><div class="tr-node">인트로</div><div class="tr-node">사무실 · 오브제 8개</div><div class="tr-node">퇴근길</div></div>
+                </div>
+                <i>→</i>
+                <div class="tobe"><h5>TO-BE · 첫 화면 통합 진입</h5>
+                  <div class="tr-node root">첫 화면 · 통합 진입</div>
+                  <div class="br">
+                    <div><div class="tr-node">일반 사용자</div><button type="button" class="zoom" aria-label="첫 화면 크게 보기"><img src="assets/b2g/screens/01-main-first-screen-1280.png" alt="첫 화면"></button><div class="chips"><span>기존 사무실 그대로</span></div></div>
+                    <div><div class="tr-node new">교육생</div><button type="button" class="zoom" aria-label="교육 코드 참여 크게 보기"><img src="assets/b2g/screens/03-panel-join-code-1280.png" alt="교육 코드 입력 패널"></button><div class="chips"><span class="on">식별형 · 번호 + PIN</span><span class="on">익명형 · 코드만</span></div></div>
+                    <div><div class="tr-node new">관리자</div><button type="button" class="zoom" aria-label="교육현황 대시보드 크게 보기"><img src="assets/b2g/web/20-admin-dashboard-P01.png" alt="교육현황 대시보드"></button><div class="chips"><span class="on">관리자</span><span>열람자</span><span>운영자</span></div></div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+            <div class="pv pv--d" hidden data-cap="파란 점이 핵심 단계예요. 익명형은 식별번호 · PIN 단계가 없어요.">
+              <div class="np">
+                <div class="lane"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>교육생<small>식별형</small></span></b><ol class="stp"><li>교육 코드</li><li class="k">식별번호 + PIN</li><li class="k">공유 범위 확인</li><li>학습</li><li class="end">개인별 이수</li></ol></div>
+                <div class="lane"><b><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 15.5c2.8 0 5 2 5 4.5"/></svg><span>교육생<small>익명형</small></span></b><ol class="stp"><li>교육 코드</li><li class="k">공유 범위 확인</li><li>학습</li><li class="end">집계만</li></ol></div>
+                <div class="lane"><b><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.5 8 9.5 4.6-1 8-4.5 8-9.5V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span>기관<small>관리자</small></span></b><ol class="stp"><li>기수 만들기</li><li class="k">이수 기준</li><li>명단 · PIN</li><li>코드 발급</li><li class="k">교육현황</li><li class="end">보고서</li></ol></div>
+              </div>
+            </div>
+            <div class="pv" hidden data-cap="이수 현황과 학습 성취도를 나눠 보여 주는 교육현황 대시보드예요."><button type="button" class="top" aria-label="교육현황 대시보드 크게 보기"><img src="assets/b2g/web/20-admin-dashboard-P01.png" alt="관리자 교육현황 대시보드: 참여율 · 이수율 · 미이수, 이수 항목별 충족률, 학습 성취도"></button></div>
+            <div class="pv" hidden data-cap="AI 평가가 실패해도 학습을 끝까지 했다면 이수로 인정해요."><button type="button" class="top" aria-label="이수 기준 설정 크게 보기"><img src="assets/b2g/web/22-admin-cohort-new-rules-P02.png" alt="새 기수 이수 기준 설정: 필수 카드뉴스, 퀴즈 1·2차, AI 팀장 학습 완료 기준"></button></div>
+            <div class="pv pv--d" hidden data-cap="권한이 없으면 메뉴를 숨기고, 누구도 개인 답안 · AI 대화 · 상담 내용은 볼 수 없어요.">
+              <div class="np">
+                <table class="mx">
+                  <thead><tr><th>기능</th><th><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>기관 열람자</th><th><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg>기관 관리자</th><th><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.5 8 9.5 4.6-1 8-4.5 8-9.5V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>플랫폼 운영자</th></tr></thead>
+                  <tbody>
+                    <tr><td>교육현황 · 보고서 CSV</td><td>●</td><td>●</td><td>●</td></tr>
+                    <tr><td>교육과정 · 참여 코드 · 교육생</td><td class="ro">조회만</td><td>●</td><td>●</td></tr>
+                    <tr><td>코드 발급 · 명단 · PIN · 수동 인정</td><td class="no">—</td><td>●</td><td>●</td></tr>
+                    <tr><td>담당자 관리 · 감사 로그</td><td class="no">—</td><td>● 자기 기관</td><td>● 전체</td></tr>
+                    <tr><td>기관 정보 (개설 · 수정)</td><td class="ro">조회만</td><td class="ro">조회만</td><td>●</td></tr>
+                    <tr class="lock"><td>퀴즈 답 · AI 대화 원문 · SOS 상담</td><td colspan="3">누구도 볼 수 없음</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="pv pv--d" hidden data-cap="이수(했는가)와 성취도(얼마나 잘했는가)를 섞지 않았어요.">
+              <div class="np">
+                <div class="kt">
+                  <div><span class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="42.2"/></svg><b>76%</b></span><div><h5>참여<small>참여율</small></h5><div class="chips"><span>등록 · 참여 인원</span><span>일별 활성</span><span>식별형 교육생 · 익명형 기기</span></div></div></div>
+                  <div class="on"><span class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="161.8"/></svg><b>8%</b></span><div><h5>이수<small>이수율</small></h5><div class="chips"><span class="on">미이수 인원</span><span class="on">항목별 충족률</span><span class="on">점수와 무관</span></div></div></div>
+                  <div><span class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="45.7"/></svg><b>74%</b></span><div><h5>성취도<small>1차 정답률</small></h5><div class="chips"><span>오답 회복률</span><span>자기평가 변화</span><span>AI 팀장 점수</span></div></div></div>
+                </div>
+                <p class="kt-note">수치는 교육현황 화면의 가상 데이터 예시</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pills" role="tablist" aria-label="B2G 확장 화면 보기"><button type="button" role="tab">구조도</button><button type="button" role="tab">User Flow</button><button type="button" role="tab">교육현황</button><button type="button" role="tab">이수 기준</button><button type="button" role="tab">권한</button><button type="button" role="tab">KPI</button></div>
+        <p class="pcap"></p>
+      </div>
+    </div>
+
+    <!-- 4. 검증 결과 및 회고: 차트 -->
+    <div class="cs">
+      <div class="cs-h"><small>VALIDATION · RETRO</small><h4>검증 결과 및 회고</h4></div>
+      <div>
+        <div class="vz">
+          <div><span class="donut" role="img" aria-label="관리자 기능 테스트 231개 항목 중 231개 통과"><svg viewBox="0 0 104 104"><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" cx="52" cy="52" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b>231<small>/ 231</small></b></span><div><h5>관리자 기능 테스트 231개 항목 통과</h5><p>기수 생성 · 코드 발급 · PIN · 이수 인정 · 보고서까지 실제 업무 순서대로 자동 확인</p></div></div>
+          <div><div class="bars2" role="img" aria-label="패널 표시 시간: 개선 전 약 10초, 개선 후 1.4초">
+            <div class="bh"><h5>패널 표시 속도 개선</h5><p>원인(글꼴 대기) 측정 → 대기 시간 제한 · 테스트 환경</p></div>
+            <div class="b2 pre"><span>개선 전</span><span class="tr"><i></i></span><em>10초</em></div>
+            <div class="b2 post"><span>개선 후</span><span class="tr"><i></i></span><em>1.4초</em></div>
+          </div></div>
+        </div>
+        <p class="rl"><span><b>회고</b>동작은 한 문장과 전후 화면으로 먼저 합의한다</span><span class="rl-lim"><b>한계</b>기관 요구는 가정 — 실제 기관 인터뷰와 검증이 다음 단계</span></p>
+        <details class="more"><summary>상세 기획 문서 · 추가 화면 보기</summary>
+          <p><a href="https://github.com/haru40/genz-b2g/blob/main/docs/b2g/README.md" target="_blank">정책 · 결정 기록</a><a href="https://github.com/haru40/genz-b2g/blob/main/docs/b2g/10-ia-flows.md" target="_blank">IA · User Flow</a><a href="https://github.com/haru40/genz-b2g/blob/main/docs/b2g/20-functional-spec.md" target="_blank">기능정의 · 권한</a><a href="https://github.com/haru40/genz-b2g/blob/main/docs/b2g/30-data-kpi.md" target="_blank">KPI · 데이터</a><a href="https://github.com/haru40/genz-b2g/blob/main/docs/b2g/40-qa.md" target="_blank">QA 결과</a><a href="https://github.com/haru40/genz-b2g/blob/main/PORTFOLIO.md" target="_blank">문제 해결 사례 · 의사결정 근거</a></p>
+          <div class="deck"><div class="deck__row">
+            <button type="button" data-full="assets/b2g/web/24-admin-trainees-P03.png"><span class="dk-th"><img src="assets/b2g/web/24-admin-trainees-P03.png" alt="" loading="lazy"><em>01</em></span><b>교육생 명단</b></button>
+            <button type="button" data-full="assets/b2g/web/25-admin-pin-once-P03.png"><span class="dk-th"><img src="assets/b2g/web/25-admin-pin-once-P03.png" alt="" loading="lazy"><em>02</em></span><b>PIN 1회 표시</b></button>
+            <button type="button" data-full="assets/b2g/web/28-admin-trainee-detail-P06.png" data-tall="1"><span class="dk-th"><img src="assets/b2g/web/28-admin-trainee-detail-P06.png" alt="" loading="lazy"><em>03</em></span><b>교육생 상세</b></button>
+            <button type="button" data-full="assets/b2g/web/29-admin-manual-approval-P06.png"><span class="dk-th"><img src="assets/b2g/web/29-admin-manual-approval-P06.png" alt="" loading="lazy"><em>04</em></span><b>수동 이수 인정</b></button>
+            <button type="button" data-full="assets/b2g/web/46-role-ops-proxy-trainees-P07.png"><span class="dk-th"><img src="assets/b2g/web/46-role-ops-proxy-trainees-P07.png" alt="" loading="lazy"><em>05</em></span><b>운영자 대리 조회</b></button>
+            <button type="button" data-full="assets/b2g/web/32-admin-reports-P08.png"><span class="dk-th"><img src="assets/b2g/web/32-admin-reports-P08.png" alt="" loading="lazy"><em>06</em></span><b>교육 성과 보고서</b></button>
+          </div></div>
+        </details>
+      </div>
+    </div>
+    </div>
   </section>
 
-  <!-- ===================== 02 퍼블리싱 ===================== -->
+  <!-- ===================== 02 AI 웹앱 · 오싹 ===================== -->
+  <section id="ossak">
+    <div class="cat-h"><div class="in"><h2><b>02</b>AI 웹앱</h2><p>남은 재료로 오늘 한 끼를 찾아주는 냉장고 관리 서비스</p><div class="cat-tags"><span>개인 프로젝트</span><span>n8n · OpenAI 자동화</span></div></div></div>
+    <div class="in blk">
+    <div class="pj-grid">
+      <div class="pj-txt">
+        <p class="pj-kick">2026.08 – 11 · 개인 프로젝트 · 기획 · 개발</p>
+        <h3 class="pj-t pj-t--main">오싹 OSSAK</h3>
+        <p class="pj-sub">남은 재료로, 오늘도 냉장고 싹 — 재료 소진형 레시피 추천 웹앱</p>
+        <p class="pj-tools">HTML · CSS · JavaScript · Supabase · n8n · OpenAI API · PWA</p>
+        <p class="pj-desc">냉장고에 남은 재료를 등록하면 <b>지금 바로 만들 수 있는 메뉴</b>와 <b>조금만 더 사면 되는 메뉴</b>를 추천해요.<br>요리를 마치면 쓴 만큼 재료가 <b>자동으로 차감</b>되고, 소비기한이 임박한 재료부터 먼저 쓰도록 안내해요.</p>
+        <div class="pj-num">
+          <div><b>1,143<small>개</small></b><span>공공 레시피<i>식품안전나라 DB</i></span></div>
+          <div><b>2<small>개</small></b><span>n8n 워크플로우<i>사진 분석 · 레시피 정리</i></span></div>
+          <div><b>5<small>끼</small></b><span>소진 플랜<i>남은 재료로 연결</i></span></div>
+        </div>
+        <p class="pj-h">구현한 것</p>
+        <ul class="pj-role">
+          <li>냉장고 사진 · 카메라로 재료 등록: <b>n8n + OpenAI</b>가 재료명 · 수량 · 소비기한을 추정</li>
+          <li>SNS 레시피 캡션 · 사진을 폼에 넣으면 <b>1인분 분량 · 칼로리</b>로 정리해 Supabase에 저장</li>
+          <li>개수 → g 단위 환산, 요리 완료 시 재료 차감, 임박 재료 우선 추천</li>
+          <li>이메일 · Google · 카카오 로그인, 홈 화면 설치(PWA)</li>
+        </ul>
+      </div>
+      <div class="pj-media">
+        <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>OSSAK · 모바일 웹앱</span></div>
+          <div class="frame__view frame__view--app">
+            <div class="pv" data-cap="냉장고 문을 열면 남은 재료가 캐릭터로 나타나고, 임박한 재료가 먼저 말을 걸어요"><div class="phones">
+              <button type="button"><img src="assets/ossak/door.jpg" alt="오싹 첫 화면: 메모가 붙은 냉장고 문"></button>
+              <button type="button"><img src="assets/ossak/open.jpg" alt="냉장고를 열면 남은 재료가 캐릭터로 보이는 화면"></button>
+            </div></div>
+            <div class="pv" data-cap="카메라로 비추거나 냉장고 사진을 올리면 AI가 재료명 · 수량 · 소비기한을 찾아 채워줘요" hidden><div class="phones">
+              <button type="button"><img src="assets/ossak/fridge.jpg" alt="카메라 · 사진 · 직접 입력으로 재료를 등록하는 냉장고 화면" loading="lazy"></button>
+              <button type="button"><img src="assets/ossak/scan.jpg" alt="AI가 사진에서 찾은 재료를 확인하고 수정하는 화면" loading="lazy"></button>
+            </div></div>
+            <div class="pv" data-cap="지금 재료로 바로 만들 수 있는 메뉴와 최대 5끼 소진 플랜을 계산해요" hidden><div class="phones">
+              <button type="button"><img src="assets/ossak/recipe.jpg" alt="냉장고 재료로 바로 만들 수 있는 추천 레시피 화면" loading="lazy"></button>
+              <button type="button"><img src="assets/ossak/plan.jpg" alt="남은 재료로 여러 끼를 잇는 소진 플랜 화면" loading="lazy"></button>
+            </div></div>
+            <div class="pv" data-cap="반복 작업은 n8n으로 자동화하고, AI 결과는 앱이 쓸 수 있는 형식으로 한 번 더 걸러요" hidden><div class="np">
+              <p class="np-h">FLOW 1 · 냉장고 사진 분석</p>
+              <div class="arch">
+                <div><small>WEBHOOK</small><b>사진 받기</b><ul><li>앱에서 최대 3장 전송</li></ul></div>
+                <div><small>SUPABASE</small><b>로그인 확인</b><ul><li>로그인한 사용자만 처리</li></ul></div>
+                <div><small>OPENAI</small><b>재료 분석</b><ul><li>이름 · 수량 · 단위 · 소비기한</li><li>정해진 JSON 형식으로 응답</li></ul></div>
+                <div><small>CODE</small><b>결과 정리</b><ul><li>중복 · 이상한 값 걸러서</li><li>앱으로 돌려주기</li></ul></div>
+              </div>
+              <p class="np-h" style="margin-top:16px">FLOW 2 · 레시피 넣기</p>
+              <div class="arch">
+                <div><small>FORM</small><b>입력 폼</b><ul><li>캡션 · 사진 · 게시물 링크</li></ul></div>
+                <div><small>OPENAI</small><b>레시피 정리</b><ul><li>1인분으로 환산</li><li>재료 · 양념 나누기</li></ul></div>
+                <div><small>CODE</small><b>칼로리 계산</b><ul><li>재료별 합산</li><li>칼로리 큰 재료 표시</li></ul></div>
+                <div><small>SUPABASE</small><b>저장</b><ul><li>확인 대기로 저장</li><li>같은 링크는 중복 방지</li></ul></div>
+              </div>
+              <p class="arch-f">사진 속 글자에 적힌 지시는 따르지 않도록 프롬프트에 명시하고, 응답은 JSON 스키마로 고정했어요.</p>
+            </div></div>
+          </div>
+        </div>
+        <div class="pills" role="tablist" aria-label="화면 고르기"><button type="button" role="tab">냉장고 열기</button><button type="button" role="tab">AI 재료 인식</button><button type="button" role="tab">추천 · 식단</button><button type="button" role="tab">n8n 자동화</button></div>
+        <p class="pcap" aria-live="polite"></p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 퍼블리싱 ===================== -->
   <section id="booksite">
-    <div class="cat-h"><div class="in"><h2><b>02</b>퍼블리싱</h2><p>HTML · CSS · JavaScript로 만든 서비스 화면</p><div class="cat-tags"><span>개인 프로젝트 2개</span><span>클론 코딩 · 쇼핑몰</span></div></div></div>
+    <div class="cat-h"><div class="in"><h2><b>03</b>퍼블리싱</h2><p>HTML · CSS · JavaScript로 만든 서비스 화면</p><div class="cat-tags"><span>개인 프로젝트 2개</span><span>클론 코딩 · 쇼핑몰</span></div></div></div>
     <div class="in blk">
     <div class="pj-grid">
       <div class="pj-txt">
@@ -473,9 +911,9 @@
     </div>
   </section>
 
-  <!-- ===================== 03 Figma 디자인 ===================== -->
+  <!-- ===================== 04 Figma 디자인 ===================== -->
   <section id="figma">
-    <div class="cat-h"><div class="in"><h2><b>03</b>Figma 디자인</h2><p>실제 운영 중인 웹사이트를 분석해 Figma로 다시 설계한 화면</p><div class="cat-tags"><span>개인 작업</span><span>UI 설계 · 컴포넌트</span></div></div></div>
+    <div class="cat-h"><div class="in"><h2><b>04</b>Figma 디자인</h2><p>실제 운영 중인 웹사이트를 분석해 Figma로 다시 설계한 화면</p><div class="cat-tags"><span>개인 작업</span><span>UI 설계 · 컴포넌트</span></div></div></div>
     <div class="in blk">
     <div class="pj-grid">
       <div class="pj-txt">
@@ -563,7 +1001,7 @@
     const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
     const close = () => lb.classList.remove('on');
     document.addEventListener('click', e => {
-      const b = e.target.closest('.pv>button'); if (!b) return;
+      const b = e.target.closest('.pv>button, .phones>button, .zoom'); if (!b) return;
       const img = b.querySelector('img'); lbImg.src = img.src; lbImg.alt = img.alt || b.textContent.trim(); lb.classList.add('on'); document.getElementById('lbX').focus();
     });
     document.getElementById('lbX').onclick = close;
